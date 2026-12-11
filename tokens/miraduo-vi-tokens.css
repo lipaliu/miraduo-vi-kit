@@ -1,0 +1,77 @@
+/* ==========================================================================
+   miraduo · Official Visual Identity Design Tokens (Final Locked Specification)
+   色彩与光学材质铁律（66% / 30% / 4%）：
+     - 66% 重电镀铬银 & 曜石暗场（压舱基底 Base）
+     - 30% 冷调冰晶科技粉（核心强调 Emphasis · 统领主按钮、主标题高光词、焦点面板与 3D 字标粉芯）
+     -  4% 冰钻冷光蓝（微光点缀 Garnish · 仅限 1px 折光冷边与 5px 光学微星点，拉冷色温不抢主角）
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Alimama ShuHeiTi';
+  src: url('https://cdn.jsdelivr.net/npm/@fontpkg/alimama-shu-hei-ti/AlimamaShuHeiTi-Bold.woff2') format('woff2'),
+       url('https://unpkg.com/@fontpkg/alimama-shu-hei-ti/AlimamaShuHeiTi-Bold.woff2') format('woff2');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---------------- 1. 字体家族（中英同源方硬几何骨骼） ---------------- */
+  --mira-font-en: 'Saira', 'Avenir Next', -apple-system, sans-serif;
+  --mira-font-cn-display: 'Saira', 'Alimama ShuHeiTi', 'Noto Sans SC', 'PingFang SC', sans-serif;
+  --mira-font-body: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif;
+
+  /* ---------------- 2. 66% 压舱基底（重电镀铬银 & OLED 曜石暗场） ---------------- */
+  --mira-obsidian-base: #080A10;
+  --mira-obsidian-stage: linear-gradient(160deg, #06070C 0%, #0E111A 50%, #080A10 100%);
+  --mira-heavy-silver-canvas:
+    radial-gradient(60% 50% at 85% 12%, rgba(243, 246, 252, 0.62) 0%, transparent 56%),
+    linear-gradient(132deg, #8D99AD 0%, #BCC7D8 18%, #E4ECF6 34%, #7F8C9F 52%, #C8D3E3 72%, #6E7B90 90%, #9BA7BA 100%);
+  --mira-heavy-silver-card: linear-gradient(142deg, #F3F6FC 0%, #CED8E7 32%, #9CA8BC 68%, #E0E8F4 100%);
+  --mira-heavy-gunmetal-card:
+    radial-gradient(85% 75% at 92% 8%, rgba(226, 236, 250, 0.20) 0%, transparent 56%),
+    linear-gradient(145deg, #272D3B 0%, #10131B 54%, #1C212D 100%);
+  --mira-chrome-bevel-ring: conic-gradient(
+    from 128deg,
+    #F3F6FC 0%, #B4C0D3 10%, #202634 20%, #F3F6FC 28%,
+    #CED8E8 42%, #1B202C 54%, #F3F6FC 64%, #9BA8BC 78%, #202634 89%, #F3F6FC 100%
+  );
+
+  /* ---------------- 3. 30% 核心强调（冷调冰晶科技粉 · 主视觉 C 位） ---------------- */
+  --mira-pink-cta: linear-gradient(132deg, #FFE2F7 0%, #FBB4E5 52%, #F69BD9 100%);
+  --mira-pink-cta-vivid:
+    radial-gradient(90% 130% at 88% 14%, #F3F6FC 0%, rgba(255, 226, 248, 0.72) 26%, transparent 60%),
+    linear-gradient(124deg, #FFDDF5 0%, #FF7AD0 44%, #EA3FA8 84%, #FFAEE4 100%);
+  --mira-pink-headline: #FFBBE8;
+  --mira-pink-core-solid: #FF7AD0;
+  --mira-pink-silver-plate: linear-gradient(
+    118deg,
+    #FAD4EE 0%,
+    #EE7EC5 30%,
+    #F8CBE8 46%,
+    #F3F6FC 55%,
+    #DCE6F5 72%,
+    #AAB8CE 88%,
+    #EFF5FD 100%
+  );
+
+  /* ---------------- 4. ≤4% 微光点缀（冰钻冷光蓝 · 严禁用于大面积主按钮） ---------------- */
+  --mira-ice-garnish: #93E4FF;
+  --mira-ice-rim: #BAEFFF;
+  --mira-ice-glow: rgba(147, 228, 255, 0.65);
+
+  /* ---------------- 5. 高对比文字墨色（禁用纯 #000000 / #FFFFFF） ---------------- */
+  --mira-ink-on-dark: #F3F6FC;
+  --mira-ink-body-on-dark: #E1E9F6;
+  --mira-ink-on-pink: #150510;
+  --mira-ink-on-silver: #0D1017;
+
+  /* ---------------- 6. 空间圆角与栅格系统 ---------------- */
+  --mira-gap-x: 16px;
+  --mira-gap-y: 16px;
+  --mira-gap-y-lg: 24px;
+  --mira-radius-bento: 28px;
+  --mira-radius-inner: 16px;
+  --mira-radius-btn: 6px;
+  --mira-radius-island: 999px;
+}

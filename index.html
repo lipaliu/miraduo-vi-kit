@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>miraduo - 官方 VI 视觉识别体系与标准 Logo 资产交付中心</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Saira:ital,wght@0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens/miraduo-vi-tokens.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--mira-font-body);
+      background: var(--mira-obsidian-base);
+      color: var(--mira-ink-on-dark);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+
+    .wrap { max-width: 1340px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+
+    /* Top Delivery Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(8, 10, 16, 0.88);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(220, 230, 245, 0.16);
+    }
+    .topbar-in {
+      height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .topbar-brand { display: flex; align-items: center; gap: 14px; }
+    .topbar-brand img { height: 28px; width: auto; }
+    .topbar-brand span { font-size: 13px; font-weight: 700; color: #BAC7DC; }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .btn-pink, .btn-silver, .btn-ghost {
+      position: relative;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      height: 40px; padding: 0 18px; border-radius: var(--mira-radius-btn);
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      transition: transform 0.2s, filter 0.2s;
+    }
+    .btn-pink {
+      background: var(--mira-pink-cta);
+      color: var(--mira-ink-on-pink);
+      border: 1.5px solid #FFDDF5;
+      box-shadow: 0 8px 24px rgba(244, 110, 198, 0.28), inset 0 1px 0 var(--mira-ice-rim);
+    }
+    .btn-pink::after {
+      content: ''; position: absolute; top: 4px; right: 4px; width: 5px; height: 5px;
+      border-radius: 50%; background: var(--mira-ice-garnish); box-shadow: 0 0 6px var(--mira-ice-garnish);
+    }
+    .btn-silver {
+      background: var(--mira-heavy-silver-card);
+      color: var(--mira-ink-on-silver);
+      border: 1.5px solid #EFF4FC;
+    }
+    .btn-ghost {
+      background: #131825;
+      color: var(--mira-ink-on-dark);
+      border: 1px solid rgba(247, 172, 224, 0.38);
+    }
+    .btn-pink:hover, .btn-silver:hover, .btn-ghost:hover { transform: translateY(-2px); filter: brightness(1.05); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 60px;
+      background:
+        radial-gradient(48% 55% at 78% 20%, rgba(255, 122, 208, 0.14), transparent 72%),
+        var(--mira-obsidian-stage);
+      border-bottom: 1px solid rgba(220, 230, 245, 0.16);
+    }
+    .pink-rule { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+    .pink-rule span { width: 64px; height: 3px; background: linear-gradient(90deg, #FF7AD0, #FFC8EC); border-radius: 2px; }
+    .pink-rule i { width: 5px; height: 5px; border-radius: 50%; background: var(--mira-ice-garnish); box-shadow: 0 0 8px var(--mira-ice-garnish); }
+
+    .hero h1 {
+      font-family: var(--mira-font-cn-display);
+      font-size: clamp(34px, 4.6vw, 62px);
+      font-weight: 800; line-height: 1.12;
+    }
+    .hero h1 em { font-style: normal; color: var(--mira-pink-headline); }
+    .hero p { margin-top: 16px; max-width: 720px; font-size: 16px; color: var(--mira-ink-body-on-dark); }
+
+    .sec-dark { padding: 76px 0; background: var(--mira-obsidian-stage); border-bottom: 1px solid rgba(220, 230, 245, 0.14); }
+    .sec-silver { padding: 76px 0; background: var(--mira-heavy-silver-canvas); color: var(--mira-ink-on-silver); border-bottom: 1px solid rgba(14, 18, 28, 0.18); }
+
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+    .sec-head h2 { font-family: var(--mira-font-cn-display); font-size: clamp(26px, 3.2vw, 42px); font-weight: 800; line-height: 1.16; }
+    .sec-dark .sec-head h2 em { font-style: normal; color: var(--mira-pink-headline); }
+    .sec-silver .sec-head h2 em { font-style: normal; color: #9E2472; }
+    .sec-head p { max-width: 500px; font-size: 14.5px; opacity: 0.88; }
+
+    /* Master Logo Showcase */
+    .master-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; }
+    .logo-card {
+      border-radius: 24px; padding: 20px;
+      background: #111623; border: 1.5px solid rgba(220, 230, 245, 0.24);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .checker-stage {
+      min-height: 250px; border-radius: 16px; padding: 32px;
+      display: grid; place-items: center;
+      background:
+        radial-gradient(55% 70% at 50% 50%, rgba(255, 122, 208, 0.14), transparent 76%),
+        repeating-conic-gradient(#101420 0% 25%, #0A0D15 0% 50%) 50% / 26px 26px;
+      border: 1px solid rgba(243, 246, 252, 0.16);
+    }
+    .checker-stage img.wm { width: min(640px, 90%); height: auto; }
+    .checker-stage img.m { width: 170px; height: auto; }
+    .card-foot { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .card-foot b { font-family: var(--mira-font-cn-display); font-size: 16px; display: block; }
+    .card-foot span { font-size: 12.5px; color: #A6B4CA; }
+
+    .svg-grid { margin-top: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .svg-tile {
+      border-radius: 20px; padding: 16px;
+      background: #121725; border: 1px solid rgba(220, 230, 245, 0.2);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .svg-box {
+      aspect-ratio: 16 / 9; border-radius: 13px; padding: 20px;
+      display: grid; place-items: center; background-size: cover; background-position: center;
+    }
+    .svg-box img { max-width: 78%; max-height: 64px; width: auto; height: auto; }
+    .svg-meta { margin-top: 12px; }
+    .svg-meta b { display: block; font-size: 14px; }
+    .svg-meta span { display: block; font-size: 12px; color: #9FB0C8; margin-top: 2px; }
+    .dl-row { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .dl-chip {
+      padding: 5px 11px; border-radius: 6px;
+      background: #1B2234; border: 1px solid rgba(243, 246, 252, 0.26);
+      font-family: var(--mira-font-en); font-size: 11.5px; font-weight: 700; color: #F3F6FC;
+    }
+    .dl-chip:hover { background: var(--mira-pink-cta); color: var(--mira-ink-on-pink); border-color: #FFDDF5; }
+
+    /* Avatars */
+    .avatar-grid { margin-top: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .av-card {
+      border-radius: 20px; padding: 18px;
+      background: #121725; border: 1px solid rgba(220, 230, 245, 0.2);
+      text-align: center;
+    }
+    .av-thumb {
+      width: 132px; height: 132px; margin: 6px auto 14px;
+      border-radius: 50%; overflow: hidden;
+      border: 2px solid rgba(243, 246, 252, 0.72);
+      box-shadow: 0 14px 32px rgba(4, 6, 12, 0.55);
+    }
+    .av-thumb.is-squircle { border-radius: 30px; border: 0; background: transparent; }
+    .av-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* 66 / 30 / 4 Color System */
+    .ratio-hero {
+      display: flex; min-height: 250px; border-radius: 26px; overflow: hidden;
+      box-shadow: 0 26px 56px rgba(10, 14, 24, 0.28);
+      border: 2px solid #F3F6FC;
+    }
+    .ratio-col { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
+    .ratio-col strong { font-family: var(--mira-font-en); font-size: clamp(42px, 4.4vw, 68px); line-height: 0.95; }
+    .ratio-col b { font-family: var(--mira-font-cn-display); font-size: 17px; display: block; }
+    .ratio-col code { font-family: var(--mira-font-en); font-size: 12px; display: block; margin-top: 4px; opacity: 0.88; }
+    .ratio-col p { font-size: 13px; margin-top: 8px; line-height: 1.55; }
+
+    .swatch-grid { margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .sw-card {
+      border-radius: 20px; padding: 16px; text-align: left; cursor: pointer;
+      background: var(--mira-heavy-silver-card); color: var(--mira-ink-on-silver);
+      border: 1.5px solid #F3F6FC;
+      box-shadow: 0 18px 38px rgba(12, 16, 26, 0.2);
+    }
+    .sw-sample { display: block; height: 84px; border-radius: 12px; border: 1.5px solid rgba(243, 246, 252, 0.8); }
+    .sw-card b { display: block; margin-top: 12px; font-family: var(--mira-font-cn-display); font-size: 15.5px; }
+    .sw-card code { display: block; margin-top: 3px; font-family: var(--mira-font-en); font-size: 12px; color: #2B3446; }
+    .sw-card span { display: block; margin-top: 6px; font-size: 12.5px; color: #242C3C; }
+
+    /* Typography */
+    .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .type-card {
+      border-radius: 24px; padding: 30px;
+      background: #121725; border: 1.5px solid rgba(220, 230, 245, 0.22);
+    }
+    .big-aa { font-family: var(--mira-font-en); font-size: clamp(84px, 10vw, 136px); font-weight: 800; line-height: 0.9; }
+    .big-cn { font-family: var(--mira-font-cn-display); font-size: clamp(74px, 8.8vw, 122px); font-weight: 800; line-height: 0.96; color: var(--mira-pink-headline); }
+
+    .tester-box {
+      margin-top: 18px; border-radius: 22px; padding: 24px;
+      background: #121725; border: 1px solid rgba(247, 172, 224, 0.34);
+    }
+    .tester-box input {
+      width: 100%; height: 46px; padding: 0 16px; border-radius: 8px;
+      background: #080A10; border: 1px solid rgba(220, 230, 245, 0.28);
+      color: var(--mira-ink-on-dark); margin-top: 8px;
+    }
+    .tester-preview {
+      margin-top: 18px; font-family: var(--mira-font-cn-display);
+      font-size: clamp(26px, 3.6vw, 48px); font-weight: 800; line-height: 1.18;
+    }
+
+    /* Redlines */
+    .rules-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .rule-card {
+      border-radius: 20px; padding: 22px;
+      background: #121725; color: var(--mira-ink-on-dark);
+      border-left: 4px solid #FF7AD0;
+    }
+    .rule-card b { font-family: var(--mira-font-cn-display); font-size: 17px; color: var(--mira-pink-headline); }
+    .rule-card p { margin-top: 8px; font-size: 14px; color: var(--mira-ink-body-on-dark); }
+
+    .toast {
+      position: fixed; right: 24px; bottom: 24px; z-index: 100;
+      padding: 12px 18px; border-radius: 8px;
+      background: var(--mira-pink-cta); color: var(--mira-ink-on-pink);
+      font-size: 13px; font-weight: 700;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.6);
+      opacity: 0; transform: translateY(10px); pointer-events: none;
+      transition: opacity 0.22s, transform 0.22s;
+    }
+    .toast.is-on { opacity: 1; transform: none; }
+
+    @media (max-width: 960px) {
+      .master-grid, .type-grid, .rules-grid { grid-template-columns: 1fr; }
+      .svg-grid, .avatar-grid { grid-template-columns: repeat(2, 1fr); }
+      .swatch-grid { grid-template-columns: 1fr; }
+      .ratio-hero { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <div class="topbar-brand">
+        <img src="./logos/01-3d-master-png/miraduo-3d-chrome-pink-master.png" alt="miraduo" />
+        <span>官方 VI 视觉识别体系与标准 Logo 资产包</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn-ghost" href="./tokens/miraduo-vi-tokens.css" download>下载 CSS Tokens</a>
+        <a class="btn-silver" href="./logos/01-3d-master-png/miraduo-3d-chrome-pink-master.png" download>下载 4K 3D 主标 PNG</a>
+        <a class="btn-pink" href="./miraduo-vi-logo-kit.zip" download>一键下载全套打包 (.zip)</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="pink-rule"><span></span><i></i></div>
+      <h1>miraduo 品牌视觉识别体系<br /><em>与全套标准 Logo 交付包</em></h1>
+      <p>正式锁定「66% 重电镀铬银与曜石压舱 + 30% 冷调冰晶科技粉核心强调 + 4% 冰钻冷蓝微光点缀」色彩层级，搭配 Saira × 阿里妈妈数黑体方硬几何双字体与原版一笔不改的 3D 八切面重银粉芯标志资产。</p>
+      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+        <a class="btn-pink" style="height:46px;padding:0 24px;font-size:14.5px;" href="./miraduo-vi-logo-kit.zip" download>一键下载全套 VI + Logo 压缩包 (.zip)</a>
+        <a class="btn-silver" style="height:46px;padding:0 22px;font-size:14px;" href="./VI-MANUAL.md" download>下载 VI 规范手册 (.md)</a>
+        <a class="btn-ghost" style="height:46px;padding:0 20px;font-size:14px;" href="./tokens/miraduo-vi-tokens.json" download>下载 JSON Tokens</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01. LOGO MASTER KIT -->
+  <section class="sec-dark" id="logos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="pink-rule"><span></span><i></i></div>
+          <h2>标准字标与符号 <em>Logo Master Kit</em></h2>
+        </div>
+        <p>原版七字母连写与独立小写 m 矢量轮廓 100% 锁定。以下全部文件均为独立导出的透明底超清 3D PNG 与纯矢量 SVG，可直接点击下载使用。</p>
+      </div>
+
+      <div class="master-grid">
+        <div class="logo-card">
+          <div class="checker-stage">
+            <img class="wm" src="./logos/01-3d-master-png/miraduo-3d-chrome-pink-master.png" alt="miraduo 3D 重铬银×科技粉芯主标" />
+          </div>
+          <div class="card-foot">
+            <div>
+              <b>3D 八切面重铬银 × 斜切科技粉芯主字标（透明 RGBA）</b>
+              <span>3432 × 858 px · 4 通道无损透明 PNG · 适用于首屏主视觉、页脚巨标、发布会与海报（宽度 ≥ 220px）</span>
+            </div>
+            <div class="dl-row" style="margin-top:0;">
+              <a class="btn-pink" href="./logos/01-3d-master-png/miraduo-3d-chrome-pink-master.png" download>下载透明 PNG</a>
+              <a class="btn-ghost" href="./logos/01-3d-master-png/miraduo-3d-board-obsidian-2400x900.png" download>曜石展板 PNG</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="logo-card">
+          <div class="checker-stage">
+            <img class="m" src="./logos/01-3d-master-png/m-3d-chrome-pink-master.png" alt="m 3D 独立艺术符号" />
+          </div>
+          <div class="card-foot">
+            <div>
+              <b>3D 独立艺术小写 m 符号（透明 RGBA）</b>
+              <span>1722 × 1218 px · 适用于社交官号头像、AI 智能体印记与桌面图标</span>
+            </div>
+            <a class="btn-pink" href="./logos/01-3d-master-png/m-3d-chrome-pink-master.png" download>下载透明 PNG</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pure Vector SVGs -->
+      <div class="svg-grid">
+        <div class="svg-tile">
+          <div class="svg-box" style="background:#080A10;border:1px solid rgba(243,246,252,0.18);">
+            <img src="./logos/02-vector-svg/miraduo-wordmark-white.svg" alt="纯白矢量字标" />
+          </div>
+          <div class="svg-meta">
+            <b>纯白平面矢量字标</b>
+            <span>短视频水印 · 实拍原片叠字 · 小尺寸导航</span>
+          </div>
+          <div class="dl-row">
+            <a class="dl-chip" href="./logos/02-vector-svg/miraduo-wordmark-white.svg" download>Wordmark SVG</a>
+            <a class="dl-chip" href="./logos/02-vector-svg/m-symbol-white.svg" download>Symbol m SVG</a>
+          </div>
+        </div>
+
+        <div class="svg-tile">
+          <div class="svg-box" style="background:#0A0D16;border:1px solid rgba(255,122,208,0.34);">
+            <img src="./logos/02-vector-svg/miraduo-wordmark-cyber-pink.svg" alt="科技粉矢量字标" />
+          </div>
+          <div class="svg-meta">
+            <b>冷调冰晶科技粉矢量字标</b>
+            <span>暗场品牌强调签章 · 活动联名角标</span>
+          </div>
+          <div class="dl-row">
+            <a class="dl-chip" href="./logos/02-vector-svg/miraduo-wordmark-cyber-pink.svg" download>Wordmark SVG</a>
+            <a class="dl-chip" href="./logos/02-vector-svg/m-symbol-cyber-pink.svg" download>Symbol m SVG</a>
+          </div>
+        </div>
+
+        <div class="svg-tile">
+          <div class="svg-box" style="background:#0C101A;border:1px solid rgba(220,230,245,0.24);">
+            <img src="./logos/02-vector-svg/miraduo-wordmark-chrome-silver.svg" alt="拉丝铬银矢量字标" />
+          </div>
+          <div class="svg-meta">
+            <b>拉丝铂银渐变矢量字标</b>
+            <span>深色硬件铭牌 · 极简金属角标</span>
+          </div>
+          <div class="dl-row">
+            <a class="dl-chip" href="./logos/02-vector-svg/miraduo-wordmark-chrome-silver.svg" download>Wordmark SVG</a>
+            <a class="dl-chip" href="./logos/02-vector-svg/m-symbol-chrome-silver.svg" download>Symbol m SVG</a>
+          </div>
+        </div>
+
+        <div class="svg-tile">
+          <div class="svg-box" style="background:linear-gradient(135deg,#F3F6FC,#DCE5F2);">
+            <img src="./logos/02-vector-svg/miraduo-wordmark-ink.svg" alt="曜石深墨矢量字标" />
+          </div>
+          <div class="svg-meta">
+            <b>深墨单色平面矢量字标</b>
+            <span>白底合同 · 印刷文档 · 科技粉面板签章</span>
+          </div>
+          <div class="dl-row">
+            <a class="dl-chip" href="./logos/02-vector-svg/miraduo-wordmark-ink.svg" download>Wordmark SVG</a>
+            <a class="dl-chip" href="./logos/02-vector-svg/m-symbol-ink.svg" download>Symbol m SVG</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1024x1024 Social Avatars -->
+      <div class="avatar-grid">
+        <div class="av-card">
+          <div class="av-thumb"><img src="./logos/03-social-avatars-1024/avatar-01-obsidian-stage-1024.png" alt="曜石舞台官号头像" /></div>
+          <b>舞台曜石官号头像</b>
+          <span style="display:block;font-size:12px;color:#9FB0C8;margin:4px 0 12px;">1024 × 1024 PNG · 抖音 / X / 微信视频号</span>
+          <a class="dl-chip" href="./logos/03-social-avatars-1024/avatar-01-obsidian-stage-1024.png" download>下载 1024 PNG</a>
+        </div>
+
+        <div class="av-card">
+          <div class="av-thumb"><img src="./logos/03-social-avatars-1024/avatar-02-heavy-chrome-1024.png" alt="重工铬银官号头像" /></div>
+          <b>重工铬银官号头像</b>
+          <span style="display:block;font-size:12px;color:#9FB0C8;margin:4px 0 12px;">1024 × 1024 PNG · 小红书 / 工作室主号</span>
+          <a class="dl-chip" href="./logos/03-social-avatars-1024/avatar-02-heavy-chrome-1024.png" download>下载 1024 PNG</a>
+        </div>
+
+        <div class="av-card">
+          <div class="av-thumb"><img src="./logos/03-social-avatars-1024/avatar-03-cyber-pink-emphasis-1024.png" alt="科技粉强调头像" /></div>
+          <b>冰晶科技粉强调版头像</b>
+          <span style="display:block;font-size:12px;color:#9FB0C8;margin:4px 0 12px;">1024 × 1024 PNG · campaign 活动与社群号</span>
+          <a class="dl-chip" href="./logos/03-social-avatars-1024/avatar-03-cyber-pink-emphasis-1024.png" download>下载 1024 PNG</a>
+        </div>
+
+        <div class="av-card">
+          <div class="av-thumb is-squircle"><img src="./logos/03-social-avatars-1024/app-icon-rounded-1024.png" alt="圆角桌面应用图标" /></div>
+          <b>圆角桌面与移动端图标</b>
+          <span style="display:block;font-size:12px;color:#9FB0C8;margin:4px 0 12px;">1024 × 1024 透明外角 PNG · iOS / macOS</span>
+          <a class="dl-chip" href="./logos/03-social-avatars-1024/app-icon-rounded-1024.png" download>下载 1024 PNG</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. COLOR & OPTICAL MATERIAL ARCHITECTURE (66 / 30 / 4) -->
+  <section class="sec-silver" id="colors">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="pink-rule"><span></span><i></i></div>
+          <h2>色彩与光学材质层级 <em>66% / 30% / 4%</em></h2>
+        </div>
+        <p>重铬钢银与曜石黑负责沉稳压舱；<strong>冷调冰晶科技粉担当唯一主强调与主按钮</strong>，撑起品牌视觉占比；冰钻蓝退回 ≤4% 边缘微光点缀，替粉色拉冷色温而不抢主角。</p>
+      </div>
+
+      <div class="ratio-hero">
+        <div class="ratio-col" style="flex:66;background:linear-gradient(140deg,#080A10 0%,#171D2A 54%,#2D374B 100%);color:#F3F6FC;">
+          <strong>66%</strong>
+          <div>
+            <b>重工电镀铬银 &amp; OLED 曜石暗场 · 压舱基底</b>
+            <code>#080A10 / #6E7B90 <-> #E4ECF6</code>
+            <p>交替铺设的暗场舞台与拉丝冷钢底盘，配 16 节点重枪铬金属倒角，稳住画面重心，托举原站真人实拍视频。</p>
+          </div>
+        </div>
+        <div class="ratio-col" style="flex:30;background:linear-gradient(124deg,#FFE2F7 0%,#F796D7 48%,#DCE6F5 100%);color:#14050F;min-width:270px;">
+          <strong>30%</strong>
+          <div>
+            <b>冷调冰晶科技粉 · 核心强调（主视觉 C 位）</b>
+            <code>#FFE2F7 -> #FF7AD0 -> #EA3FA8</code>
+            <p>统领全站主召唤按钮（CTA）、首屏与章节高光标题、2×2 Bento 焦点面板、弹窗激活态与 3D 字标粉芯。</p>
+          </div>
+        </div>
+        <div class="ratio-col" style="flex:10;background:linear-gradient(145deg,#0D1E33,#78DCFF);color:#F3F6FC;min-width:170px;">
+          <strong>4%</strong>
+          <div>
+            <b>冰钻冷蓝 · 微光点缀</b>
+            <code>#93E4FF / #BAEFFF</code>
+            <p>仅作 1px 折光冷边与 5px 微星点，严禁做大面积主按钮。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="swatch-grid">
+        <button type="button" class="sw-card" data-copy="linear-gradient(132deg, #FFE2F7 0%, #FBB4E5 52%, #F69BD9 100%)">
+          <span class="sw-sample" style="background:linear-gradient(132deg,#FFE2F7 0%,#FBB4E5 52%,#F69BD9 100%);"></span>
+          <b>冷调冰晶科技粉主强调按钮（点击复制）</b>
+          <code>--mira-pink-cta</code>
+          <span>搭配 #150510 深墨字（WCAG 对比度 12.1:1），右上嵌 5px 冰钻微星点。</span>
+        </button>
+
+        <button type="button" class="sw-card" data-copy="linear-gradient(118deg, #FAD4EE 0%, #EE7EC5 30%, #F8CBE8 46%, #F3F6FC 55%, #DCE6F5 72%, #AAB8CE 88%, #EFF5FD 100%)">
+          <span class="sw-sample" style="background:linear-gradient(118deg,#FAD4EE 0%,#EE7EC5 30%,#F3F6FC 55%,#DCE6F5 75%,#AAB8CE 100%);"></span>
+          <b>科技粉 × 液态铂银大焦点面板（点击复制）</b>
+          <code>--mira-pink-silver-plate</code>
+          <span>专用于 2×2 / 2×1 Bento 大主卡与 MONETIZE 巨型宣言铭牌，严禁用于小按钮。</span>
+        </button>
+
+        <button type="button" class="sw-card" data-copy="#FFBBE8">
+          <span class="sw-sample" style="background:#0B0E16;display:grid;place-items:center;font-family:var(--mira-font-cn-display);font-size:26px;font-weight:800;color:#FFBBE8;">THAT PAYS 科技粉高光</span>
+          <b>暗场标题科技粉高光墨色（点击复制）</b>
+          <code>--mira-pink-headline: #FFBBE8</code>
+          <span>在 #080A10 曜石暗场上实测对比度 12.8:1，高明度冷粉不发暗。</span>
+        </button>
+
+        <button type="button" class="sw-card" data-copy="linear-gradient(160deg, #06070C 0%, #0E111A 50%, #080A10 100%)">
+          <span class="sw-sample" style="background:linear-gradient(160deg,#06070C 0%,#141926 100%);"></span>
+          <b>纯净 OLED 曜石舞台暗场（点击复制）</b>
+          <code>--mira-obsidian-stage</code>
+          <span>零淡粉脏雾、零杂色噪点，让真人原片与银粉立体字标极致锐利。</span>
+        </button>
+
+        <button type="button" class="sw-card" data-copy="linear-gradient(132deg, #8D99AD 0%, #BCC7D8 18%, #E4ECF6 34%, #7F8C9F 52%, #C8D3E3 72%, #6E7B90 90%, #9BA7BA 100%)">
+          <span class="sw-sample" style="background:linear-gradient(132deg,#8D99AD 0%,#E4ECF6 34%,#7F8C9F 54%,#C8D3E3 76%,#6E7B90 100%);"></span>
+          <b>重工拉丝冷钢银底盘（点击复制）</b>
+          <code>--mira-heavy-silver-canvas</code>
+          <span>多节点高反差冷金属折光，彻底消除传统浅灰网页的轻飘塑料感。</span>
+        </button>
+
+        <button type="button" class="sw-card" data-copy="#93E4FF">
+          <span class="sw-sample" style="background:radial-gradient(circle at 50% 50%,#D4F6FF 0%,#7CE0FF 22%,#0D121D 62%);"></span>
+          <b>≤4% 冰钻冷蓝微光点缀（点击复制）</b>
+          <code>--mira-ice-garnish: #93E4FF</code>
+          <span>仅限按钮 1px 顶缘冷反光与 5px 状态微星点，替粉色拉冷色温。</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. TYPOGRAPHY SYSTEM -->
+  <section class="sec-dark" id="typography">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="pink-rule"><span></span><i></i></div>
+          <h2>中英同源几何双字体 <em>Saira × 阿里妈妈数黑体</em></h2>
+        </div>
+        <p>西文采用方肩硬朗几何体 Saira，中文展示巨标严格匹配平切笔端与 45 度机械微折角的「阿里妈妈数黑体」，纯矢量锋利直出，绝不加任何文字描边。</p>
+      </div>
+
+      <div class="type-grid">
+        <div class="type-card">
+          <div class="big-aa">Aa</div>
+          <b style="display:block;margin-top:16px;font-family:var(--mira-font-en);font-size:18px;">Saira · 600 / 700 / 800 + Italic</b>
+          <span style="display:block;margin-top:6px;font-size:13.5px;color:#A9B7CD;">西文巨幕口号（MAKE CONTENT THAT PAYS）、导航锚点、核心指标大数字（07 / 100%），默认大写。</span>
+        </div>
+
+        <div class="type-card">
+          <div class="big-cn">变现</div>
+          <b style="display:block;margin-top:16px;font-family:var(--mira-font-cn-display);font-size:18px;">阿里妈妈数黑体 Alimama ShuHeiTi · Bold</b>
+          <span style="display:block;margin-top:6px;font-size:13.5px;color:#A9B7CD;">中文首屏与板块大标题专用（纯矢量铂银 + 冰晶科技粉双色对比，零描边）；正文长段落退回 PingFang SC 400/500。</span>
+        </div>
+      </div>
+
+      <div class="tester-box">
+        <b style="font-size:14px;color:#C5D1E4;">实时试字台（输入任意中英文口号实时检视 Saira × 阿里妈妈数黑体混排效果）：</b>
+        <input id="live-input" type="text" value="MAKE CONTENT THAT PAYS 为视觉内容而焦虑？" />
+        <div id="live-out" class="tester-preview"><span style="color:#F3F6FC;">MAKE CONTENT </span><span style="color:#FFBBE8;">THAT PAYS 为视觉内容而焦虑？</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. BRAND REDLINES & BACKGROUND REPLACEMENT DISCIPLINE -->
+  <section class="sec-silver" id="rules">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="pink-rule"><span></span><i></i></div>
+          <h2>五条视觉铁律与原站背景规范 <em>Brand Redlines</em></h2>
+        </div>
+        <p>下一步接入原站实拍视频与摄影背景时，严格遵循以下五条定稿边界。</p>
+      </div>
+
+      <div class="rules-grid">
+        <div class="rule-card">
+          <b>铁律一 · 原站实拍视频与商业成片 100% 原色直出</b>
+          <p>官网背景继续采用原站真人实拍视频（film-03 / 04 / 05 / city / dusk、美妆与穿搭实拍），画面 100% 保留真实肤色与商品原色，严禁在视频上叠加半透明脏粉雾或竖百叶条纹遮罩。</p>
+        </div>
+        <div class="rule-card">
+          <b>铁律二 · 科技粉主强调（30%），冰钻蓝仅作微点缀（≤4%）</b>
+          <p>主行动召唤按钮、核心标题高光词与 Bento 主焦点卡统一交给冷调冰晶科技粉；冰钻蓝严禁占据主按钮，仅作 1px 冷边与 5px 微星点为粉色降温提技感。</p>
+        </div>
+        <div class="rule-card">
+          <b>铁律三 · 原版 miraduo 与 m 矢量轮廓一笔不改</b>
+          <p>大尺寸展示位使用导出的 3D 八切面重铬银×斜切科技粉芯透明 PNG；小尺寸导航、短视频右上安全区角标与浅底合同统一使用导出的纯平面矢量 SVG。</p>
+        </div>
+        <div class="rule-card">
+          <b>铁律四 · 图归图、字归字，纯矢量几何字零描边</b>
+          <p>所有中文展示标题锁定阿里妈妈数黑体匹配 Saira 骨骼，严禁衬线宋体、严禁给中文字加银色粗描边、严禁在小按钮上做半粉半银对半切分。</p>
+        </div>
+        <div class="rule-card" style="grid-column:1 / -1;">
+          <b>铁律五 · 互联网与社交原生触点优先</b>
+          <p>所有识别资产优先服务于官网、小红书、抖音、微信、X、1200×630 链接转发卡、短视频右上安全区水印及 AI 智能体对话界面，保持全网一致的高反差识别度。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById('toast');
+      let timer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('is-on');
+        clearTimeout(timer);
+        timer = setTimeout(() => toast.classList.remove('is-on'), 2400);
+      }
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const val = btn.getAttribute('data-copy');
+          try {
+            await navigator.clipboard.writeText(val);
+            showToast('已复制 CSS Token：' + val);
+          } catch {
+            showToast('Token：' + val);
+          }
+        });
+      });
+
+      const input = document.getElementById('live-input');
+      const out = document.getElementById('live-out');
+      if (input && out) {
+        input.addEventListener('input', () => {
+          const text = input.value || 'MAKE CONTENT THAT PAYS';
+          const half = Math.ceil(text.length / 2);
+          out.innerHTML = '';
+          const s1 = document.createElement('span');
+          s1.style.color = '#F3F6FC';
+          s1.textContent = text.slice(0, half);
+          const s2 = document.createElement('span');
+          s2.style.color = '#FFBBE8';
+          s2.textContent = text.slice(half);
+          out.append(s1, s2);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

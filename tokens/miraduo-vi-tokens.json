@@ -1,0 +1,57 @@
+{
+  "brand": {
+    "name": "miraduo",
+    "caseRule": "strictly lowercase 7-letter connected official vector outline",
+    "positioning": "以变现为核心的 AI 内容智能体",
+    "taglineEn": "MAKE CONTENT THAT PAYS",
+    "taglineZh": "做可以变现的内容。"
+  },
+  "colorHierarchy": {
+    "base_66_percent": {
+      "role": "压舱基底（重电镀拉丝铬银与曜石舞台暗场）",
+      "obsidianBase": "#080A10",
+      "obsidianStage": ["#06070C", "#0E111A", "#080A10"],
+      "heavyBrushedSilver": ["#6E7B90", "#8D99AD", "#C8D3E3", "#E4ECF6"],
+      "darkGunmetalBevel": ["#202634", "#B4C0D3", "#F3F6FC"]
+    },
+    "emphasis_30_percent": {
+      "role": "核心强调（冷调冰晶科技粉 · 统领主召唤按钮、主标题高光行、焦点面板与 3D 字标粉芯）",
+      "cyberPinkHeadline": "#FFBBE8",
+      "cyberPinkCore": "#FF7AD0",
+      "cyberPinkDeep": "#EA3FA8",
+      "cyberPinkCtaGradient": ["#FFE2F7", "#FBB4E5", "#F69BD9"],
+      "cyberPinkSilverPlate": ["#FAD4EE", "#EE7EC5", "#F3F6FC", "#DCE6F5", "#AAB8CE"]
+    },
+    "garnish_4_percent": {
+      "role": "微光点缀（冰钻冷蓝 · 严格限制在 ≤4% 的 1px 顶缘冷折光线与 5px 光学微星点，替粉色拉冷色温，严禁抢占主按钮）",
+      "iceSpark": "#93E4FF",
+      "iceRimHighlight": "#BAEFFF"
+    }
+  },
+  "typography": {
+    "englishDisplay": {
+      "family": "Saira",
+      "weights": [600, 700, 800],
+      "style": "uppercase geometric square-shoulder sans"
+    },
+    "chineseDisplay": {
+      "family": "Alimama ShuHeiTi (阿里妈妈数黑体)",
+      "weight": "Bold (700-900)",
+      "rules": "纯矢量直出，零描边，与 Saira 方硬几何骨骼 1:1 匹配"
+    },
+    "bodyCopy": {
+      "family": "PingFang SC / Noto Sans SC",
+      "weights": [400, 500],
+      "lineHeight": 1.72
+    }
+  },
+  "mediaDiscipline": {
+    "rawColorProtection": "100% 保留原站真人实拍视频、穿搭、美妆与短剧成片自然原色",
+    "forbiddenOverlays": [
+      "严禁在实拍视频与摄影上叠加粉色雾面滤镜或竖百叶条纹遮罩",
+      "严禁改动原版 miraduo 与 m 矢量轮廓",
+      "严禁使用衬线宋体或文字粗银描边",
+      "严禁在小按钮上做半粉半银对半硬切或让冰蓝色占据主强调按钮"
+    ]
+  }
+}
